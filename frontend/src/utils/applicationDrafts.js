@@ -17,11 +17,13 @@ function canUseStorage() {
   return typeof window !== 'undefined' && typeof window.localStorage !== 'undefined';
 }
 
+/** Read and parse a JSON object map from localStorage, returning `{}` on invalid or non-object payloads. */
 function readStorage(key) {
   if (!canUseStorage()) return {};
 
   try {
-    return JSON.parse(window.localStorage.getItem(key)) || {};
+    const parsed = JSON.parse(window.localStorage.getItem(key));
+    return parsed && typeof parsed === 'object' && !Array.isArray(parsed) ? parsed : {};
   } catch {
     return {};
   }
@@ -55,6 +57,7 @@ function normalizeResume(resume) {
   };
 }
 
+/** Build the initial job application form prefilled with the user's name and email. */
 export function createApplicationBaseForm(user) {
   return {
     fullName: normalizeText(user?.fullName),
