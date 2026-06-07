@@ -6,6 +6,7 @@ function normalizeQuery(value) {
   return normalizeLocationValue(value).toLowerCase();
 }
 
+/** Split a location string ("City, Country" or "Remote") into raw, country, and region parts. */
 export function splitLocation(location) {
   const raw = normalizeLocationValue(location);
 
@@ -38,6 +39,7 @@ function sortLocations(values) {
   });
 }
 
+/** Build sorted country and per-country region filter lists from an array of location strings. */
 export function buildLocationFilterOptions(locations = []) {
   const countries = new Set();
   const regionsByCountry = new Map();
@@ -65,6 +67,7 @@ export function buildLocationFilterOptions(locations = []) {
   };
 }
 
+/** Return sorted regions matching the given country search query. */
 export function getRegionsForCountryQuery(locations = [], countryQuery = '') {
   const normalizedCountryQuery = normalizeQuery(countryQuery);
   if (!normalizedCountryQuery) return [];
