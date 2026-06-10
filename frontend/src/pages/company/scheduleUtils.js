@@ -5,10 +5,12 @@ export const HOURS = Array.from({ length: 24 }, (_, hour) => {
   return `${hour - 12} PM`;
 });
 
+/** Return a Date clamped to 00:00:00.000 of the same local calendar day. */
 export function startOfDay(date) {
   return new Date(date.getFullYear(), date.getMonth(), date.getDate());
 }
 
+/** Return a Date clamped to 23:59:59.999 of the same local calendar day. */
 export function endOfDay(date) {
   return new Date(date.getFullYear(), date.getMonth(), date.getDate(), 23, 59, 59, 999);
 }
@@ -51,11 +53,13 @@ export function isSameDay(left, right) {
     && left.getDate() === right.getDate();
 }
 
+/** Return the 7 Date objects (Sunday-Saturday) for the week containing `anchorDate`. */
 export function getWeekDays(anchorDate) {
   const start = startOfWeek(anchorDate);
   return Array.from({ length: 7 }, (_, index) => addDays(start, index));
 }
 
+/** Return all Date cells needed to render a full Sunday-Saturday month calendar grid. */
 export function getMonthGrid(anchorDate) {
   const start = startOfWeek(startOfMonth(anchorDate));
   const end = endOfWeek(endOfMonth(anchorDate));
@@ -68,6 +72,7 @@ export function getMonthGrid(anchorDate) {
   return days;
 }
 
+/** Format a Date as YYYY-MM-DD in local time for API requests. */
 export function formatApiDate(date) {
   return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
 }
