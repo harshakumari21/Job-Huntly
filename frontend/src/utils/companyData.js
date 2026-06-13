@@ -9,6 +9,7 @@ export const JOB_DATE_FILTERS = [
 
 export const COMPANY_STAGE_OPTIONS = ['all', 'In Review', 'Assessment', 'Shortlisted', 'Interview', 'Interviewed', 'Offered', 'Hired', 'Declined'];
 
+/** Extract up to two uppercase initials from a company or user name (defaults to "CO"). */
 export function getInitials(value) {
   const cleaned = String(value || '').trim();
   if (!cleaned) return 'CO';
@@ -21,6 +22,7 @@ export function getInitials(value) {
     .toUpperCase();
 }
 
+/** Deterministically pick a Tailwind avatar background class from a string seed. */
 export function getAvatarTone(seedValue) {
   const tones = [
     'bg-sky-500',
@@ -40,6 +42,7 @@ export function getAvatarTone(seedValue) {
   return tones[seed % tones.length];
 }
 
+/** Parse a Date or date-like value, returning null when invalid. */
 export function toDate(value) {
   if (!value) return null;
   const parsed = value instanceof Date ? value : new Date(value);
