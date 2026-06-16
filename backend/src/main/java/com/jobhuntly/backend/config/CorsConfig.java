@@ -26,15 +26,19 @@ public class CorsConfig {
     @Value("${cors.allow-credentials}")
     private boolean allowCredentials;
     
+    private List<String> splitCommaList(String raw) {
+        return Arrays.stream(raw.split(","))
+                .map(String::trim)
+                .filter(value -> !value.isEmpty())
+                .toList();
+    }
+
     @Bean
     public CorsConfigurationSource corsConfigurationSource() {
         CorsConfiguration configuration = new CorsConfiguration();
 
         // Set allowed origins
-        List<String> origins = Arrays.stream(allowedOrigins.split(","))
-                .map(String::trim)
-                .filter(value -> !value.isEmpty())
-                .toList();
+        List<String> origins = splitCommaList(allowedOrigins);
         configuration.setAllowedOrigins(origins);
 
         List<String> originPatterns = new ArrayList<>();
@@ -51,21 +55,13 @@ public class CorsConfig {
         }
 
         // Set allowed methods
-        List<String> methods = Arrays.stream(allowedMethods.split(","))
-                .map(String::trim)
-                .filter(value -> !value.isEmpty())
-                .toList();
-        configuration.setAllowedMethods(methods);
+        configuration.setAllowedMethods(splitCommaList(allowedMethods));
 
         // Set allowed headers
         if ("*".equals(allowedHeaders)) {
             configuration.addAllowedHeader("*");
         } else {
-            List<String> headers = Arrays.stream(allowedHeaders.split(","))
-                    .map(String::trim)
-                    .filter(value -> !value.isEmpty())
-                    .toList();
-            configuration.setAllowedHeaders(headers);
+            configuration.setAllowedHeaders(splitCommaList(allowedHeaders));
         }
         
         // Set allow credentials
